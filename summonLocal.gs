@@ -110,7 +110,7 @@ timeToDoMagic = function
         print("Lib " + pureHeart + " found at ip: " + magicCircle)
         print("Already downloaded for you. Find it at " + magicFolder.path)
         print("Tried " + it + " times. Spent " + str(time - start) + " seconds.")
-        wishes.remove(wishes.indexOf(pureHeart))
+        break
     end while
     print("Congrats!")
 end function
