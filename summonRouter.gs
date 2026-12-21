@@ -17,7 +17,7 @@ checkMagic = function(spell) //lets see if your heart is pure enough.
     router = get_router(spell)
     if not router then router = get_switch(spell)
     if not router then return null
-    if params.indexOf(router.kernel_version) != null then return true
+    if params.indexOf(router.kernel_version) == null then return null
     return router.kernel_version
 end function
 
