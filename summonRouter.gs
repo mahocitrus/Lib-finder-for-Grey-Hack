@@ -3,7 +3,6 @@
 
 //you make a wish.
 if params.len < 1 then exit("To make a wish, you need to type router_version you want.")
-wish = params[0]
 
 castSpell = function //the magic happens.
     while true
@@ -18,8 +17,8 @@ checkMagic = function(spell) //lets see if your heart is pure enough.
     router = get_router(spell)
     if not router then router = get_switch(spell)
     if not router then return null
-    if router.kernel_version == wish then return true
-    return null
+    if params.indexOf(router.kernel_version) != null then return true
+    return router.kernel_version
 end function
 
 timeToDoMagic = function
@@ -30,7 +29,7 @@ timeToDoMagic = function
         spell = castSpell
         pureHeart = checkMagic(spell)
         if not pureHeart then continue
-        print("IP contain kernel_router.so " + wish + " found at ip: " + spell)
+        print("IP contain kernel_router.so " + pureHeart + " found at ip: " + spell)
         print("Tried " + it + " times. Spent " + str(time - start) + " seconds.")
         exit("Congrats.")
     end while
